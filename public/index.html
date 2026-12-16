@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIVESTA - All in One AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#111a30;border-bottom:1px solid #26314b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:27px;font-weight:bold;color:#e8bd63}
+.logo span{color:white}
+.container{display:flex;min-height:90vh}
+aside{width:220px;background:#10182b;padding:20px}
+aside button{display:block;width:100%;padding:13px;margin:6px 0;background:transparent;border:0;color:white;text-align:left;border-radius:8px;font-size:15px}
+aside button:hover{background:#26314b}
+main{flex:1;padding:30px;min-width:0}
+h1{font-size:32px}
+.gold{color:#e8bd63}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:25px}
+.card{background:#151f35;border:1px solid #293651;padding:22px;border-radius:14px}
+.card h3{color:#e8bd63}
+.chat{margin-top:30px;background:#151f35;padding:20px;border-radius:14px}
+textarea{width:100%;padding:15px;border-radius:10px;background:#0b1020;color:white;border:1px solid #34415e;resize:vertical}
+button.send{padding:13px 22px;background:#d9ad55;border:0;border-radius:8px;font-weight:bold;margin-top:10px}
+#answer{white-space:pre-wrap;line-height:1.6;margin-top:20px}
+@media(max-width:650px){.container{display:block}aside{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}main{padding:18px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="logo">AI<span>VESTA</span></div><div>One World. Every AI.</div></header>
+<div class="container">
+<aside>
+<button onclick="showChat()">AI Chat</button>
+<button onclick="coming('Compare AI')">Compare AI</button>
+<button onclick="coming('Image Studio')">Image Studio</button>
+<button onclick="coming('Video Studio')">Video Studio</button>
+<button onclick="coming('PDF Chat')">PDF Chat</button>
+<button onclick="coming('Website Builder')">Website Builder</button>
+<button onclick="coming('PPT Maker')">PPT Maker</button>
+<button onclick="coming('Coding Assistant')">Coding Assistant</button>
+<button onclick="coming('Deep Research')">Deep Research</button>
+</aside>
+<main>
+<h1>Welcome to <span class="gold">AIVESTA</span></h1>
+<p>Your All-in-One Artificial Intelligence Platform.</p>
+<div class="cards">
+<div class="card"><h3>AI Chat</h3><p>Talk with AI.</p></div>
+<div class="card"><h3>Compare AI</h3><p>Compare different AI models.</p></div>
+<div class="card"><h3>Image Studio</h3><p>Create AI images.</p></div>
+<div class="card"><h3>Video Studio</h3><p>AI video creation.</p></div>
+<div class="card"><h3>PDF Chat</h3><p>Ask questions about documents.</p></div>
+<div class="card"><h3>AI Coding</h3><p>Build and understand code.</p></div>
+</div>
+<div class="chat" id="chat">
+<h2>Ask <span class="gold">AIVESTA AI</span></h2>
+<textarea id="message" rows="4" placeholder="Ask anything..."></textarea>
+<button class="send" onclick="sendMessage()">Send Message</button>
+<div id="answer"></div>
+</div>
+</main>
+</div>
+<script>
+function showChat(){document.getElementById("chat").scrollIntoView({behavior:"smooth"});}
+function coming(name){alert(name+" will be added in the next development phase.");}
+async function sendMessage(){
+const input=document.getElementById("message");
+const answer=document.getElementById("answer");
+const message=input.value.trim();
+if(!message)return;
+answer.textContent="AIVESTA is thinking...";
+try{
+const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error);
+answer.textContent=data.reply;
+}catch(error){answer.textContent=error.message;}
+}
+</script>
+</body>
+</html>
