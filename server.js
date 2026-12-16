@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -10,17 +9,21 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
-const ai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-});
+const ai = process.env.OPENAI_API_KEY
+  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  : null;
 
 app.post("/api/chat", async (req, res) => {
-  try {
-    const message = req.body.message;
+  if (!ai) {
+    return res.status(503).json({
+      error: "AI service is not configured yet."
+    });
+  }
 
+  try {
     const response = await ai.responses.create({
       model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
-      input: message
+      input: req.body.message
     });
 
     res.json({ reply: response.output_text });
